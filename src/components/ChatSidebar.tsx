@@ -57,33 +57,35 @@ export function ChatSidebar({
               className={clsx("sidebar__item", isActive && "sidebar__item--active")}
               onClick={() => onSelectConversation(conversation.id)}
             >
-              <div className="sidebar__item-header">
-                <h2>{conversation.title}</h2>
-                <span className="sidebar__item-actions">
-                  <button
-                    type="button"
-                    className="sidebar__icon"
-                    title="Renomear conversa"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      handleRename(conversation);
-                    }}
-                  >
-                    ??
-                  </button>
-                  <button
-                    type="button"
-                    className="sidebar__icon"
-                    title="Excluir conversa"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      handleDelete(conversation);
-                    }}
-                  >
-                    ???
-                  </button>
-                </span>
-              </div>
+          <div className="sidebar__item-header">
+            <h2>{conversation.title}</h2>
+            <span className="sidebar__item-actions">
+              <button
+                type="button"
+                className="sidebar__icon"
+                title="Renomear conversa"
+                aria-label="Renomear conversa"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  handleRename(conversation);
+                }}
+              >
+                <span aria-hidden="true">✏</span>
+              </button>
+              <button
+                type="button"
+                className="sidebar__icon"
+                title="Excluir conversa"
+                aria-label="Excluir conversa"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  handleDelete(conversation);
+                }}
+              >
+                <span aria-hidden="true">🗑</span>
+              </button>
+            </span>
+          </div>
               <p className="sidebar__item-preview">
                 {lastMessage ? lastMessage.content.slice(0, 80) : "Sem mensagens"}
               </p>

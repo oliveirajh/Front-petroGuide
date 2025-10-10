@@ -2,7 +2,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import axios from "axios";
 import { AgentResponse } from "../types";
 
-const DEFAULT_API_URL = "http://localhost:8000/agent";
+const DEFAULT_API_URL = "http://localhost:8080/invocations";
 
 export interface SendMessageOptions {
   conversationId: string;

@@ -1,6 +1,6 @@
-import { FormEvent, useRef } from "react";
-import { Message } from "../types";
+import { FormEvent, Fragment, useRef } from "react";
 import { clsx } from "clsx";
+import { Message } from "../types";
 
 export interface ChatWindowProps {
   title: string;
@@ -11,7 +11,14 @@ export interface ChatWindowProps {
   error?: string | null;
 }
 
-export function ChatWindow({ title, messages, isLoading, onSend, onRetry, error }: ChatWindowProps) {
+export function ChatWindow({
+  title,
+  messages,
+  isLoading,
+  onSend,
+  onRetry,
+  error,
+}: ChatWindowProps) {
   const formRef = useRef<HTMLFormElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
@@ -34,7 +41,7 @@ export function ChatWindow({ title, messages, isLoading, onSend, onRetry, error 
           <h2>{title}</h2>
           <p>Converse com o PetroGuide sobre processos e beneficios.</p>
         </div>
-        {isLoading && <span className="chat__status">PetroGuide está respondendo...</span>}
+        {isLoading && <span className="chat__status">PetroGuide esta respondendo...</span>}
       </header>
 
       <main className="chat__messages" aria-live="polite">
@@ -43,7 +50,7 @@ export function ChatWindow({ title, messages, isLoading, onSend, onRetry, error 
             <h3>Bem-vindo ao PetroGuide</h3>
             <p>
               Comece perguntando sobre beneficios, politicas internas, acessos ou prazos de onboarding.
-              O PetroGuide vai consultar os documentos oficiais para ajudar você.
+              O PetroGuide vai consultar os documentos oficiais para ajudar voce.
             </p>
           </div>
         )}
@@ -54,7 +61,7 @@ export function ChatWindow({ title, messages, isLoading, onSend, onRetry, error 
           >
             <div className="chat__bubble-meta">
               <span className="chat__bubble-author">
-                {message.role === "user" ? "Você" : "PetroGuide"}
+                {message.role === "user" ? "Voce" : "PetroGuide"}
               </span>
               <time>
                 {new Date(message.createdAt).toLocaleTimeString("pt-BR", {
@@ -64,9 +71,22 @@ export function ChatWindow({ title, messages, isLoading, onSend, onRetry, error 
               </time>
             </div>
             <div className="chat__bubble-content">
-              {message.content.split(/\n{2,}/).map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
+              {message.content
+                .split(/\n{2,}/)
+                .filter((paragraph) => paragraph.trim().length > 0)
+                .map((paragraph, index) => {
+                  const lines = paragraph.split(/\n/);
+                  return (
+                    <p key={index}>
+                      {lines.map((line, lineIndex) => (
+                        <Fragment key={lineIndex}>
+                          {line}
+                          {lineIndex < lines.length - 1 && <br />}
+                        </Fragment>
+                      ))}
+                    </p>
+                  );
+                })}
             </div>
           </article>
         ))}

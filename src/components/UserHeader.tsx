@@ -5,7 +5,7 @@ export interface UserHeaderProps {
   onChangeActorName: (name: string | null) => void;
 }
 
-const NAME_REGEX = /^[a-zÀ-ÿ'`\-\s]{2,}$/i;
+const NAME_REGEX = /^[\p{L}\p{M}'\s`\-]{2,}$/u;
 
 export function UserHeader({ actorName, onChangeActorName }: UserHeaderProps) {
   const [value, setValue] = useState(actorName ?? "");
@@ -25,7 +25,7 @@ export function UserHeader({ actorName, onChangeActorName }: UserHeaderProps) {
       return;
     }
     if (!NAME_REGEX.test(trimmed)) {
-      setError("Use ao menos duas letras (pode incluir espaços e acentos).");
+      setError("Use ao menos duas letras; voce pode incluir espacos, hifen e acentos.");
       return;
     }
     setError(null);
@@ -47,13 +47,17 @@ export function UserHeader({ actorName, onChangeActorName }: UserHeaderProps) {
           <button type="submit">Salvar</button>
         </div>
         <p className="user-header__helper">
-          O nome informado será usado como `actor_id`/`collaborator_id` ao falar com o PetroGuide.
+          Nome do usuÃ¡rio
         </p>
         {actorName && !error && (
-          <p className="user-header__status">Usando o identificador: <strong>{actorName}</strong></p>
+          <p className="user-header__status">
+            Usando o identificador: <strong>{actorName}</strong>
+          </p>
         )}
         {error && (
-          <p className="user-header__error" role="alert">{error}</p>
+          <p className="user-header__error" role="alert">
+            {error}
+          </p>
         )}
       </form>
     </header>
